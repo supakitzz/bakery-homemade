@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>Bakery Homemade</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mali:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="awn"><div class="wrap top"><h1>Bakery Homemade</h1>
+<nav id="nav" aria-label="เมนูหลัก"><a href="#sell"><i data-art="cupcake"></i>ขาย</a><a href="#buy"><i data-art="flour"></i>ซื้อ</a><a href="#history"><i data-art="receipt"></i>ประวัติ</a><a href="#summary"><i data-art="chart"></i>สรุป</a><a href="#menu"><i data-art="strawtart"></i>เมนูขนม</a></nav>
+<button type="button" id="out" class="out" hidden>ออก</button></div><div class="scal"></div></header>
+<p id="note" class="note" role="status" hidden></p>
+<main class="wrap">
+
+<section id="v-sell" hidden>
+ <div class="hd"><div><h2 id="sellT">วันนี้ขายอะไรดี</h2><p id="today"></p></div><button id="cancelEdit" class="b2" hidden>ยกเลิกการแก้ไข</button></div>
+ <div class="sell"><div><div class="chips" id="cats"></div><div class="grid" id="shelf"></div></div>
+ <form class="cart" id="cart" novalidate><div class="ch"><span id="boxArt" data-art="box"></span><h3>กล่องขนม</h3></div>
+  <ul id="lines"></ul>
+  <div class="two"><label>วันที่ขาย<input type="date" id="sDate" required></label><label>ส่วนลด (บาท)<input id="sDisc" inputmode="decimal" placeholder="0" autocomplete="off"></label></div>
+  <label>ลูกค้า / โน้ต<input id="sNote" maxlength="200" autocomplete="off" placeholder="เช่น คุณแม่น้องพลอย รับหน้าบ้าน"></label>
+  <p class="sum"><span>รวม</span><b id="sTotal">฿0</b></p><p class="err" id="sErr" role="alert"></p>
+  <button class="b1" id="sSave">บันทึกการขาย</button></form></div>
+ <button id="cartbar" class="cartbar" hidden></button>
+</section>
+
+<section id="v-buy" hidden>
+ <div class="hd"><div><h2 id="buyT">ซื้ออะไรเข้าร้าน</h2><p>จดค่าวัตถุดิบและค่าใช้จ่าย เพื่อเอาไปหักเป็นกำไรของเดือน</p></div><button id="cancelBuy" class="b2" hidden>ยกเลิกการแก้ไข</button></div>
+ <div class="buy"><form id="buyF" class="panel" novalidate>
+  <fieldset><legend>หมวด</legend><div class="kinds" id="kinds"></div></fieldset>
+  <label>รายการ<input id="bName" list="bNames" maxlength="80" autocomplete="off" placeholder="เช่น แป้งเค้ก เนยจืด กล่องเค้ก 1 ปอนด์"></label><datalist id="bNames"></datalist>
+  <div class="two"><label>จำนวน (ไม่บังคับ)<input id="bQty" maxlength="30" autocomplete="off" placeholder="เช่น 2 กก."></label><label>จ่ายไปทั้งหมด (บาท)<input id="bTotal" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+  <div class="two"><label>วันที่ซื้อ<input type="date" id="bDate" required></label><label>ร้าน / โน้ต<input id="bNote" maxlength="200" autocomplete="off"></label></div>
+  <p class="err" id="bErr" role="alert"></p><button class="b1" id="bSave">บันทึกการซื้อ</button></form>
+  <div class="panel"><h3>ซื้อล่าสุด</h3><ul class="rows" id="recent"></ul></div></div>
+</section>
+
+<section id="v-history" hidden>
+ <div class="hd"><h2>ประวัติซื้อขาย</h2><div class="mp" data-mp></div></div>
+ <div class="tools"><div class="chips" id="hType"></div><input type="search" id="hQ" aria-label="ค้นหา" placeholder="ค้นหาชื่อขนม ลูกค้า วัตถุดิบ"><button class="b2" id="csv" hidden>ดาวน์โหลด CSV</button></div>
+ <div id="hist"></div>
+</section>
+
+<section id="v-summary" hidden>
+ <div class="hd"><h2>กำไรขาดทุนรายเดือน</h2><div class="mp" data-mp></div></div>
+ <div id="sumTop" class="hero"></div>
+ <div class="panel"><div class="ph"><h3 id="yT"></h3><p class="leg"><span><i class="in"></i>ขายได้</span><span><i class="out"></i>จ่ายไป</span></p></div><div id="chart" class="chart"></div></div>
+ <div class="cols"><div class="panel"><h3>ขนมขายดี</h3><div id="best"></div></div><div class="panel"><h3>จ่ายไปกับอะไร</h3><div id="spent"></div></div></div>
+ <div class="panel"><h3 id="tT"></h3><div class="scroll"><table id="yTab"></table></div></div>
+</section>
+
+<section id="v-menu" hidden>
+ <div class="hd"><div><h2>เมนูขนม</h2><p>ใส่ต้นทุนต่อชิ้นไว้ จะเห็นกำไรต่อชิ้นโดยประมาณ</p></div><button class="b1" id="addP">เพิ่มเมนู</button></div>
+ <div class="grid" id="menuG"></div>
+</section>
+</main>
+
+<dialog id="pd" aria-labelledby="pdT"><form id="pf" novalidate><h1 id="pdT">เพิ่มเมนู</h1>
+ <div class="pic" id="pPic"></div>
+ <label>ชื่อขนม<input id="pName" maxlength="60" autocomplete="off"></label>
+ <fieldset><legend>หมวด</legend><div class="chips" id="pCat"></div></fieldset>
+ <div class="two"><label>ราคาขาย (บาท/ชิ้น)<input id="pPrice" inputmode="decimal" autocomplete="off"></label><label>ต้นทุน (บาท/ชิ้น)<input id="pCost" inputmode="decimal" autocomplete="off" placeholder="ไม่บังคับ"></label></div>
+ <fieldset><legend>ภาพขนม</legend><div class="arts" id="pArt"></div></fieldset>
+ <div id="photoBox" hidden><label class="b2 file">ใช้รูปถ่ายขนมของร้าน<input type="file" id="pFile" accept="image/*"></label> <button type="button" class="b2" id="pNoPhoto" hidden>เอารูปถ่ายออก</button></div>
+ <p class="err" id="pErr" role="alert"></p>
+ <div class="act"><button type="button" class="b3" id="pDel" hidden>ลบเมนู</button><button type="button" class="b2" id="pX">ปิด</button><button class="b1" id="pSave">บันทึกเมนู</button></div></form></dialog>
+<dialog id="login" aria-labelledby="loginT"><form id="loginF"><div class="pic" data-art="cupcake"></div><h1 id="loginT">Bakery Homemade</h1>
+ <input type="text" name="username" value="bakery" autocomplete="username" hidden>
+ <label>รหัสผ่านของร้าน<input type="password" id="loginP" autocomplete="current-password" required></label>
+ <p class="err" id="loginE" role="alert"></p><button class="b1" id="loginB">เข้าสู่ระบบ</button></form></dialog>
+<div id="toast" role="status"></div><div id="tip" hidden></div>
+<script src="art.js"></script><script src="config.js"></script><script src="store.js"></script><script src="app.js"></script></body></html>
