@@ -119,7 +119,7 @@ function rCart() {
 }
 const row = (t, ops) => {
   const s = t.type === 'sale', f = s ? t.items[0] || {} : { art: kind(t.cat)[1] };
-  return `<li><span>${s ? itemPic(f) : art(f.art)}</span><div><b>${s ? t.items.map(x => `${esc(x.name)} × ${N(x.qty)}`).join(', ') : esc(t.name)}</b><small>${[s ? 'ขาย' : kind(t.cat)[0], s ? N(t.discount) ? 'ลด ' + baht(N(t.discount)) : '' : esc(t.qty), esc(t.note), ops ? '' : fmt(t.date, { day: 'numeric', month: 'short' })].filter(Boolean).join(' · ')}</small></div><div><div class="amt ${s ? 'in' : 'out'}">${s ? '+' : '−'}${baht(t.total)}</div>${ops ? `<div class="ops"><button data-edit="${esc(t.id)}">แก้ไข</button><button data-rm="${esc(t.id)}">ลบ</button></div>` : ''}</div></li>`;
+  return `<li><span>${s ? itemPic(f) : art(f.art)}</span><div><b>${s ? t.items.map(x => `${esc(x.name)} × ${N(x.qty)}`).join(', ') : esc(t.name)}</b><small>${[s ? ops ? '' : 'ขาย' : kind(t.cat)[0], s ? N(t.discount) ? 'ลด ' + baht(N(t.discount)) : '' : esc(t.qty), esc(t.note), ops ? '' : fmt(t.date, { day: 'numeric', month: 'short' })].filter(Boolean).join(' · ')}</small></div><div><div class="amt ${s ? 'in' : 'out'}">${s ? '+' : '−'}${baht(t.total)}</div>${ops ? `<div class="ops"><button data-edit="${esc(t.id)}">แก้ไข</button><button data-rm="${esc(t.id)}">ลบ</button></div>` : ''}</div></li>`;
 };
 const byDate = (a, b) => b.date.localeCompare(a.date) || N(b.at) - N(a.at);
 function rBuy() {
@@ -133,8 +133,9 @@ const found = () => { const q = S.q.trim().toLowerCase(); return inMonth(S.month
 function rHistory() {
   set('hType', chips({ all: 'ทั้งหมด', sale: 'ขาย', buy: 'ซื้อ' }, S.type, 'type'));
   const g = Object.groupBy ? Object.groupBy(found(), t => t.date) : found().reduce((a, t) => ((a[t.date] ??= []).push(t), a), {});
-  set('hist', Object.entries(g).map(([d, ts]) => { const x = pl(ts); return `<div class="panel"><p class="day">${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}<span>${[x.i ? 'ขาย ' + baht(x.i) : '', x.o ? 'จ่าย ' + baht(x.o) : ''].filter(Boolean).join(' · ')}</span></p><ul class="rows">${ts.map(t => row(t, 1)).join('')}</ul></div>`; }).join('')
+  set('hist', Object.entries(g).map(([d, ts]) => { const x = pl(ts); return `<div class="hday"><p class="day">${fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}${ts.length > 1 ? [x.i ? 'ขาย ' + baht(x.i) : '', x.o ? 'จ่าย ' + baht(x.o) : ''].filter(Boolean).map(v => `<span>${v}</span>`).join('') : ''}</p><ul class="rows">${ts.map(t => row(t, 1)).join('')}</ul></div>`; }).join('')
     || (loaded() ? `<div class="empty">${art('receipt', 'sleep')}<h3>${S.q || S.type !== 'all' ? 'ไม่พบรายการที่ค้นหา' : 'เดือนนี้ยังไม่มีรายการ'}</h3></div>` : wait()));
+  $('hist').className = $('hist').querySelector('.hday') ? 'panel hs' : '';
 }
 function rSummary() {
   const rows = inMonth(S.month), x = pl(rows), pv = pl(inMonth(addMonth(S.month, -1))), y = S.month.slice(0, 4), none = !rows.length;
