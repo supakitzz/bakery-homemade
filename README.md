@@ -5,7 +5,7 @@
 
 - `index.html` `style.css` `art.js` `app.js` หน้าเว็บ
 - `store.js` อ่านและเขียนข้อมูล, `config.js` ลิงก์ Web app ของ Apps Script
-- `apps-script/Code.gs` สคริปต์ที่วางใน Google Sheet (แท็บ `products`, `tx`, `photos`)
+- `apps-script/Code.gs` สคริปต์ที่วางใน Google Sheet (แท็บ `ขาย` `ซื้อ` `เมนู` `สรุปรายเดือน` `คู่มือ` และ `photos` ที่ซ่อนไว้)
 
 ## เชื่อม Google Sheet
 
@@ -15,3 +15,5 @@
 4. ใส่ลิงก์ที่ลงท้ายด้วย `/exec` ใน `config.js`
 
 แก้ `Code.gs` ภายหลังให้ใช้ Deploy > Manage deployments > Edit > New version เพื่อให้ลิงก์เดิมใช้ต่อได้
+
+ถ้าชีตยังเป็นโครงสร้างเดิม (`tx` กับ `products` ที่เก็บ JSON) สคริปต์จะย้ายให้เองครั้งแรกที่หน้าเว็บเรียก โดยเทียบทุกรายการก่อน แล้วซ่อนของเดิมไว้เป็น `backup_tx` และ `backup_products`
