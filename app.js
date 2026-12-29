@@ -190,6 +190,16 @@ function party() {
     const g = Math.random() * 6.283, r = 120 + Math.random() * 260, x = Math.cos(g) * r, y = Math.sin(g) * r - 90; e.animate([{ transform: 'scale(.3)' }, { transform: `translate(${x}px,${y}px) rotate(${r * 2}deg)`, offset: .45 }, { transform: `translate(${x * 1.15}px,${y + 420}px) rotate(${r * 5}deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.5,1)' }).onfinish = () => e.remove(); }
 }
 
+// ---------- ช่องวันที่ ----------
+// ข้อความที่เห็นเป็นของเรา ต้องเปลี่ยนตามทุกครั้งที่ค่าเปลี่ยน ทั้งจากผู้ใช้และจากโค้ด
+for (const id of ['sDate', 'bDate']) {
+  const e = $(id), raw = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  const show = () => { const v = raw.get.call(e); e.previousElementSibling.textContent = v ? fmt(v, { day: 'numeric', month: 'short', year: 'numeric' }) : 'เลือกวันที่'; };
+  Object.defineProperty(e, 'value', { get() { return raw.get.call(e); }, set(v) { raw.set.call(e, v); show(); } });
+  e.addEventListener('input', show); e.addEventListener('change', show); show();
+  if (matchMedia('(hover:hover)').matches) e.addEventListener('click', () => { try { e.showPicker(); } catch { /* เบราว์เซอร์เก่าพิมพ์วันที่แทนได้ */ } });
+}
+
 // ---------- ขาย ----------
 // เลื่อนมาถึงกล่องขนมแล้ว ไม่ต้องมีแถบลอยบังยอดรวมกับปุ่มบันทึก
 new IntersectionObserver(([e]) => $('cartbar').classList.toggle('off', e.isIntersecting), { rootMargin: '0px 0px -140px' }).observe($('cart'));
