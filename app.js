@@ -191,6 +191,8 @@ function party() {
 }
 
 // ---------- ขาย ----------
+// เลื่อนมาถึงกล่องขนมแล้ว ไม่ต้องมีแถบลอยบังยอดรวมกับปุ่มบันทึก
+new IntersectionObserver(([e]) => $('cartbar').classList.toggle('off', e.isIntersecting), { rootMargin: '0px 0px -140px' }).observe($('cart'));
 const validDate = s => /^\d{4}-\d\d-\d\d$/.test(s);
 function resetSale() { S.cart = []; S.editSale = null; S.sTouched = false; for (const i of ['sDisc', 'sNote']) $(i).value = ''; $('sErr').textContent = ''; }
 const busy = async (b, f) => { if (b.disabled) return; b.disabled = true; try { await f(); return true; } catch (e) { fail(e); return false; } finally { b.disabled = false; } };
